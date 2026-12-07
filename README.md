@@ -10,7 +10,7 @@ This repository contains the simulation code and reference data associated with 
 ## Quick reproducibility example
 
 The example runs only seed group 15 under all three release modes.
-It performs three simulations, corresponding to run43, run44, and run45 in the full 45-simulation experiment. It does not rerun all 15 seed groups.
+It performs three simulations, corresponding to run19, run20, and run21 in the full 45-simulation experiment. It does not rerun all 15 seed groups.
 
 ## Computing environment
 
@@ -25,9 +25,8 @@ with the following configuration:
 ### Run
 
 Open MATLAB in the repository root directory and run:
-    run_example
-    run_CD8_example
-    verify_example
+    run_example.m
+    CD8_replay_example.m
 
 ### Expected output
 
