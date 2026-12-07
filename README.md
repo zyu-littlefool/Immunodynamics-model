@@ -42,6 +42,7 @@ Reference outputs are provided in:
 
 To run all 15 seed groups and all three release modes:
 
-    run_full
+    run_full.m
+    CD8_replay_full.m
 
 The full experiment contains 45 simulations.
