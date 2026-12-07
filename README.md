@@ -36,7 +36,7 @@ Results are written to:
 
 Reference outputs are provided in:
 
-    expected_output/example_seed15/
+    example data.zip
 
 ## Full reproduction
 
