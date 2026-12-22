@@ -9,7 +9,7 @@ This repository contains the simulation code and reference data associated with 
 
 ## Quick reproducibility example
 
-The example runs only seed group 15 under all three release modes.
+The example runs only seed group 15 under all three exposure modes.
 It performs three simulations, corresponding to run19, run20, and run21 in the full 45-simulation experiment. It does not rerun all 15 seed groups.
 
 ## Computing environment
@@ -40,7 +40,7 @@ Reference outputs are provided in:
 
 ## Full reproduction
 
-To run all 15 seed groups and all three release modes:
+To run all 15 seed groups and all three exposure modes:
 
     run_full.m
     CD8_replay_full.m
