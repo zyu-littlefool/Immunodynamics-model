@@ -5,10 +5,10 @@
 % required.
 %
 % Run scope:
-%   15 seed groups x 3 release modes = 45 cached runs.
-%   m = 1, 4, ..., 43  -> burst
-%   m = 2, 5, ..., 44  -> sustained
-%   m = 3, 6, ..., 45  -> burst-sustained
+%   15 seed groups x 3 exposure modes = 45 cached runs.
+%   m = 1, 4, ..., 43  -> fast
+%   m = 2, 5, ..., 44  -> slow
+%   m = 3, 6, ..., 45  -> fast-slow
 %
 % Actual signal used in this analysis:
 %   AntigenSignalRaw, corresponding to Ag_pre + Ag_pre_2.
@@ -37,7 +37,7 @@ outputRoot = fullfile(repoRoot, ...
     'output_1207', 'full_15groups_CD8');
 
 nSeedGroups = 15;
-nReleaseModes = 3;
+nExposureModes = 3;
 expectedRunIndices = 1:45;
 
 signalSelection = "Ag_pre_plus_Ag_pre_2";
@@ -92,7 +92,7 @@ ReplayInfo = struct( ...
     'Parameters', P, ...
     'SignalSelection', signalSelection, ...
     'SeedGroups', nSeedGroups, ...
-    'ReleaseModes', nReleaseModes, ...
+    'Modes', nExposureModes, ...
     'CreatedAt', char(datetime('now', 'Format', 'yyyy-MM-dd HH:mm:ss')));
 save(fullfile(sessionDir, 'replay_settings.mat'), 'ReplayInfo');
 % Archive the driver itself when it is running as a saved .m script.
@@ -107,7 +107,7 @@ rows = cell(nRuns, 1);
 
 for k = 1:nRuns
     runIndex = runIndices(k);
-    seedGroup = floor((runIndex - 1) / nReleaseModes) + 1;
+    seedGroup = floor((runIndex - 1) / nExposureModes) + 1;
     C = inputs{k};
 
     groupDir = fullfile(sessionDir, ...
@@ -123,7 +123,7 @@ for k = 1:nRuns
     % exactly the variables listed in the save call below.
     row.RunIndex = runIndex;
     row.SeedGroup = seedGroup;
-    row.ReleaseMode = C.mode;
+    row.ExposureMode = C.mode;
     row.SourceCacheFile = string(cacheFiles{k});
     row.OutputDirectory = string(groupDir);
     rows{k} = row;
@@ -135,7 +135,7 @@ end
 %% 6. Export the run summary
 Summary = vertcat(rows{:});
 Summary = movevars(Summary, ...
-    {'RunIndex', 'SeedGroup', 'ReleaseMode', ...
+    {'RunIndex', 'SeedGroup', 'ExposureMode', ...
      'SourceCacheFile', 'OutputDirectory'}, 'Before', 1);
 Summary = sortrows(Summary, 'RunIndex');
 
