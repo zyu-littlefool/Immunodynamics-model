@@ -1,5 +1,5 @@
 function Results = run(config)
-%   group contains burst, sustained, and burst-sustained release modes (45 simulations
+%   group contains fast, slow, and fast-slow exposure modes (45 simulations
 %   in total). No retry, qualification screening, folder renaming,
 %   collection, or downstream Excel filtering is performed.
 %   Optional configuration fields:
@@ -209,17 +209,17 @@ parfor job = 1:nSimulations
             'Seed', seedBase + 1e5 + 1);
 
 
-        release_mod = mod(m, 3);
+        exposure_mod = mod(m, 3);
 
-        if release_mod == 1       % burst
+        if exposure_mod == 1       % fast
             k_release_1 = 10;
             k_release_2 = 10;
             t_trans = 0;
-        elseif release_mod == 2   % sustained
+        elseif exposure_mod == 2   % slow
             k_release_1 = 50;
             k_release_2 = 50;
             t_trans = 0;
-        else                      % burst-sustained (release_mod == 0)
+        else                      % fast-slow (release_mod == 0)
             k_release_1 = 10;
             k_release_2 = 50;
             t_trans = 500;
@@ -682,13 +682,13 @@ parfor job = 1:nSimulations
 
     %% Write run outputs
 
-    switch  release_mod
+    switch  exposure_mod
         case 0
-            mode = "burst-sustained";
+            mode = "fast-slow";
         case 1
-            mode = "burst";
+            mode = "fast";
         case 2
-            mode = "sustained";
+            mode = "slow";
     end
 
 
